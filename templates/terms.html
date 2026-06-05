@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block page_heading %}مصطلحاتي وجملي{% endblock %}
+{% block content %}
+<form class="card form-card" method="post">
+  <h1>حفظ مصطلح، كلمة، جملة، أو قانون</h1>
+  <div class="form-grid">
+    <label>الكلمة / الجملة / القانون<input name="term" required></label>
+    <label>ترجمة أو معنى<input name="translation"></label>
+    <label>اللغة أو المادة<input name="language" placeholder="عربية، ألمانية، فيزياء..."></label>
+    <label>المصدر<input name="source" placeholder="اسم كتاب أو درس"></label>
+    <label>وسوم<input name="tags"></label>
+  </div>
+  <label>شرح<textarea name="explanation" rows="4"></textarea></label>
+  <button class="btn primary" type="submit">حفظ</button>
+</form>
+<div class="grid cards-3">
+  {% for t in rows %}
+    <article class="card term-card">
+      <h2>{{ t.term }}</h2>
+      {% if t.translation %}<p class="answer">{{ t.translation }}</p>{% endif %}
+      {% if t.explanation %}<div class="rich compact">{{ t.explanation|richtext }}</div>{% endif %}
+      <small>{{ t.language }} · {{ t.source }} · {{ t.created_at|dt }}</small>
+      <form method="post" action="{{ url_for('delete_term', item_id=t.id) }}"><button class="btn danger small">حذف</button></form>
+    </article>
+  {% else %}<div class="card"><p class="muted">لا توجد مصطلحات بعد. يمكنك حفظ مصطلحات من وضع القراءة أيضا.</p></div>{% endfor %}
+</div>
+{% endblock %}

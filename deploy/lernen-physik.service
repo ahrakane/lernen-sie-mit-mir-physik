@@ -1,0 +1,16 @@
+[Unit]
+Description=Lernen Sie mit mir Physik platform
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/lernen-physik
+Environment="SECRET_KEY=change-this-to-a-long-random-secret"
+Environment="PLATFORM_ADMIN_EMAIL=admin@lernen.local"
+Environment="PLATFORM_ADMIN_PASSWORD=ChangeMe123!"
+ExecStart=/opt/lernen-physik/.venv/bin/gunicorn --workers 4 --threads 4 --timeout 120 --bind 127.0.0.1:8080 wsgi:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

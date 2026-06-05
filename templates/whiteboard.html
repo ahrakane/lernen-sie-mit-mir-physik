@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block page_heading %}السبورة التفاعلية{% endblock %}
+{% block content %}
+<div class="card whiteboard-wrap">
+  <div class="whiteboard-top">
+    <div>
+      <h1>سبورة الدرس</h1>
+      <p class="muted">اكتب، ارسم، امسح، ثم احفظ الصورة في مكتبة الدروس ليشاهدها الطلاب.</p>
+    </div>
+    <div class="whiteboard-tools">
+      <input type="color" id="boardColor" value="#111827" title="اللون">
+      <input type="range" id="boardSize" min="2" max="28" value="5" title="الحجم">
+      <button class="btn" type="button" id="eraserBtn">ممحاة</button>
+      <button class="btn" type="button" id="clearBoard">مسح</button>
+    </div>
+  </div>
+  <canvas id="whiteboardCanvas" width="1400" height="780"></canvas>
+  {% if is_admin(current_user) %}
+  <div class="save-board-panel">
+    <input id="boardTitle" placeholder="عنوان السبورة" value="سبورة درس فيزياء">
+    <select id="boardLevel"><option value="">كل المستويات</option>{% for l in levels %}<option value="{{ l.id }}">{{ l.name }}</option>{% endfor %}</select>
+    <select id="boardGroup"><option value="">كل الأفواج</option>{% for g in groups %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}</select>
+    <button class="btn primary" type="button" id="saveBoard">حفظ في المكتبة</button>
+  </div>
+  {% else %}
+    <p class="muted">الطلاب يمكنهم استعمال السبورة للمراجعة الشخصية، وحفظها متاح للأستاذ فقط.</p>
+  {% endif %}
+</div>
+{% endblock %}

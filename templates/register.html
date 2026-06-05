@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block page_heading %}إنشاء حساب طالب{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <form class="card auth-card" method="post">
+    <h1>طلب الانضمام إلى المنصة</h1>
+    <label>الاسم الكامل<input name="full_name" required autocomplete="name"></label>
+    <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label>
+    <label>رقم الهاتف<input name="phone" autocomplete="tel"></label>
+    <label>كلمة المرور<input name="password" type="password" required minlength="6" autocomplete="new-password"></label>
+    <button class="btn primary full" type="submit">إرسال طلب الانضمام</button>
+    <p class="muted">بعد التسجيل ستظهر عند الأستاذ في صفحة الموافقات، ولن تدخل إلى الدروس حتى يقبلك.</p>
+  </form>
+</div>
+{% endblock %}

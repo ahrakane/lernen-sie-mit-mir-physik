@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <title>{% block title %}{{ settings.platform_name or app_name }}{% endblock %}</title>
+  <link rel="manifest" href="{{ url_for('manifest') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark">Φ</span>
+        <span>
+          <strong>{{ settings.platform_name or app_name }}</strong>
+          <small>Designed by {{ designer }}</small>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="{{ url_for('index') }}">الرئيسية</a>
+        {% if current_user %}
+          <a href="{{ url_for('dashboard') }}">لوحة التحكم</a>
+          {% if is_approved(current_user) %}
+            <a href="{{ url_for('sessions_page') }}">الحصص المباشرة</a>
+            <a href="{{ url_for('library') }}">مكتبة الدروس</a>
+            <a href="{{ url_for('whiteboard') }}">السبورة</a>
+            <a href="{{ url_for('exams') }}">الامتحانات</a>
+            <a href="{{ url_for('announcements') }}">الإعلانات</a>
+            <a href="{{ url_for('notes') }}">مذكرتي</a>
+            <a href="{{ url_for('terms') }}">مصطلحاتي</a>
+          {% endif %}
+          {% if is_admin(current_user) %}
+            <div class="nav-section">الإدارة</div>
+            <a href="{{ url_for('admin_users') }}">الطلاب والموافقات</a>
+            <a href="{{ url_for('admin_groups') }}">المستويات والأفواج</a>
+            <a href="{{ url_for('admin_settings') }}">بيانات المنصة</a>
+          {% endif %}
+        {% endif %}
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle>تبديل المظهر</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" type="button" data-menu-toggle>☰</button>
+        <div>
+          <strong>{% block page_heading %}{{ settings.platform_name or app_name }}{% endblock %}</strong>
+          <span class="top-subtitle">{{ settings.platform_subtitle }}</span>
+        </div>
+        <div class="top-actions">
+          {% if current_user %}
+            <a class="pill" href="{{ url_for('profile') }}">{{ current_user.full_name }}</a>
+            <a class="btn ghost" href="{{ url_for('logout') }}">خروج</a>
+          {% else %}
+            <a class="btn ghost" href="{{ url_for('login') }}">دخول</a>
+            <a class="btn primary" href="{{ url_for('register') }}">إنشاء حساب</a>
+          {% endif %}
+        </div>
+      </header>
+
+      <section class="content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-stack">
+              {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </section>
+    </main>
+  </div>
+</body>
+</html>

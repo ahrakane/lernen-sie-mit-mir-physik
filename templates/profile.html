@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block page_heading %}حسابي{% endblock %}
+{% block content %}
+<form class="card form-card" method="post">
+  <h1>الحساب الشخصي</h1>
+  <div class="form-grid">
+    <label>الاسم الكامل<input name="full_name" value="{{ user.full_name }}" required></label>
+    <label>الهاتف<input name="phone" value="{{ user.phone }}"></label>
+    <label>البريد الإلكتروني<input value="{{ user.email }}" disabled></label>
+    <label>الحالة<input value="{{ user.status }} / {{ user.role }}" disabled></label>
+  </div>
+  <label>كلمة مرور جديدة <small>اتركها فارغة إن لم ترغب بتغييرها</small><input name="password" type="password" minlength="8"></label>
+  <button class="btn primary" type="submit">حفظ التغييرات</button>
+</form>
+{% endblock %}

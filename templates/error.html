@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block page_heading %}خطأ {{ code }}{% endblock %}
+{% block content %}
+<div class="card center-card">
+  <h1>{{ code }}</h1>
+  <p>{{ message }}</p>
+  <a class="btn primary" href="{{ url_for('dashboard') if current_user else url_for('index') }}">الرجوع</a>
+</div>
+{% endblock %}

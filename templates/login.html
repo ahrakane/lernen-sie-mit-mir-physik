@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block page_heading %}تسجيل الدخول{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <form class="card auth-card" method="post">
+    <h1>دخول المنصة</h1>
+    <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label>
+    <label>كلمة المرور<input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="btn primary full" type="submit">دخول</button>
+    <p class="muted">ليس لديك حساب؟ <a href="{{ url_for('register') }}">أنشئ حسابا وانتظر موافقة الأستاذ</a></p>
+  </form>
+</div>
+{% endblock %}

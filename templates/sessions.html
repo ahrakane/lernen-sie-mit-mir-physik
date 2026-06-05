@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block page_heading %}الحصص المباشرة{% endblock %}
+{% block content %}
+{% if is_admin(current_user) %}
+<form class="card form-card" method="post">
+  <h1>إضافة حصة Zoom / Meet</h1>
+  <div class="form-grid">
+    <label>عنوان الحصة<input name="title" required placeholder="مثلا: تطبيقات قوانين نيوتن"></label>
+    <label>النوع<select name="session_type"><option>Zoom</option><option>Google Meet</option><option>Microsoft Teams</option><option>رابط آخر</option></select></label>
+    <label>رابط الحصة<input name="link" required placeholder="https://meet.google.com/... أو https://zoom.us/... "></label>
+    <label>الموعد<input name="starts_at" type="datetime-local"></label>
+    <label>المستوى<select name="level_id"><option value="">كل المستويات</option>{% for l in levels %}<option value="{{ l.id }}">{{ l.name }}</option>{% endfor %}</select></label>
+    <label>الفوج<select name="group_id"><option value="">كل الأفواج</option>{% for g in groups %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}</select></label>
+  </div>
+  <label>وصف الحصة<textarea name="description" rows="4"></textarea></label>
+  <label><input type="checkbox" name="is_published" checked> نشر للطلاب</label>
+  <button class="btn primary" type="submit">إضافة الحصة</button>
+</form>
+{% endif %}
+
+<div class="grid cards-2">
+  {% for s in rows %}
+    <article class="card session-card">
+      <div class="card-head"><span class="badge">{{ s.session_type }}</span><small>{{ s.starts_at|dt }}</small></div>
+      <h2>{{ s.title }}</h2>
+      <div class="rich compact">{{ s.description|richtext }}</div>
+      <a class="btn primary" target="_blank" rel="noopener" href="{{ s.link }}">فتح الحصة</a>
+      <button class="btn" type="button" data-copy="{{ s.link }}">نسخ الرابط</button>
+      {% if is_admin(current_user) %}
+        <form method="post" action="{{ url_for('delete_session', item_id=s.id) }}" onsubmit="return confirm('حذف الحصة؟')"><button class="btn danger small">حذف</button></form>
+      {% endif %}
+    </article>
+  {% else %}<div class="card"><p class="muted">لا توجد حصص منشورة الآن.</p></div>{% endfor %}
+</div>
+{% endblock %}

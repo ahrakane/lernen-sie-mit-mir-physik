@@ -1,0 +1,15 @@
+{
+  "name": "Lernen Sie mit mir Physik",
+  "short_name": "Physik Schule",
+  "description": "منصة دروس خصوصية في الفيزياء بإشراف Dr.Cheddad Abdelkader",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#eef4ff",
+  "theme_color": "#2563eb",
+  "icons": [
+    {"src":"/static/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

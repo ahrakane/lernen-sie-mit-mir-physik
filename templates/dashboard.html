@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block page_heading %}لوحة التحكم{% endblock %}
+{% block content %}
+<section class="dashboard-head">
+  <div>
+    <span class="badge">{{ 'لوحة الأستاذ' if is_admin(current_user) else 'مساحة الطالب' }}</span>
+    <h1>أهلا {{ current_user.full_name }}</h1>
+    <p class="muted">كل ما تحتاجه للدروس، المراجعة، الملفات، الامتحانات، والإعلانات في مكان واحد.</p>
+  </div>
+  {% if is_admin(current_user) %}
+    <a class="btn primary" href="{{ url_for('admin_users') }}">مراجعة طلبات الطلاب</a>
+  {% endif %}
+</section>
+
+<section class="grid stat-grid">
+  {% for key, value in stats.items() %}
+    <div class="stat-card">
+      <span>{{ key.replace('_', ' ') }}</span>
+      <strong>{{ value }}</strong>
+    </div>
+  {% endfor %}
+</section>
+
+<section class="grid cards-3">
+  <a class="quick-card" href="{{ url_for('sessions_page') }}"><span>🎥</span><b>الحصص المباشرة</b><small>روابط Zoom وMeet والمواعيد</small></a>
+  <a class="quick-card" href="{{ url_for('library') }}"><span>📚</span><b>المكتبة</b><small>دروس، كتب، PDF، فيديو، صوت</small></a>
+  <a class="quick-card" href="{{ url_for('exams') }}"><span>🧪</span><b>الامتحانات</b><small>اختبارات عن بعد ونتائج</small></a>
+  <a class="quick-card" href="{{ url_for('whiteboard') }}"><span>✍️</span><b>السبورة</b><small>اكتب وارسم واحفظها للطلاب</small></a>
+  <a class="quick-card" href="{{ url_for('notes') }}"><span>📝</span><b>مذكرتي</b><small>ملاحظات تدعم Markdown وLaTeX</small></a>
+  <a class="quick-card" href="{{ url_for('terms') }}"><span>🔖</span><b>مصطلحاتي</b><small>احفظ كلمات وجمل ومفاهيم</small></a>
+</section>
+
+<section class="two-col">
+  <div class="card">
+    <h2>آخر الإعلانات</h2>
+    {% for a in announcements %}
+      <article class="list-item">
+        <strong>{{ a.title }}</strong><small>{{ a.created_at|dt }}</small>
+        <div class="rich compact">{{ a.body|richtext }}</div>
+      </article>
+    {% else %}<p class="muted">لا توجد إعلانات.</p>{% endfor %}
+  </div>
+  <div class="card">
+    <h2>أحدث المواد</h2>
+    {% for m in materials_rows %}
+      <article class="list-item"><strong>{{ m.title }}</strong><small>{{ m.kind }} · {{ m.created_at|dt }}</small></article>
+    {% else %}<p class="muted">لم تُضف مواد بعد.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block page_heading %}الامتحانات عن بعد{% endblock %}
+{% block content %}
+{% if is_admin(current_user) %}
+<div class="toolbar card soft">
+  <h1>إدارة الامتحانات</h1>
+  <a class="btn primary" href="{{ url_for('exam_new') }}">إنشاء امتحان جديد</a>
+</div>
+{% endif %}
+<div class="grid cards-2">
+  {% for e in rows %}
+    <article class="card exam-card">
+      <div class="card-head"><span class="badge">{{ 'منشور' if e.is_published else 'مسودة' }}</span><small>{{ e.created_at|dt }}</small></div>
+      <h2>{{ e.title }}</h2>
+      <div class="rich compact">{{ e.description|richtext }}</div>
+      <p class="muted">المدة: {{ e.duration_minutes }} دقيقة · من {{ e.starts_at|dt }} إلى {{ e.ends_at|dt }}</p>
+      <div class="button-row">
+        {% if is_admin(current_user) %}
+          <a class="btn" href="{{ url_for('exam_result', exam_id=e.id) }}">النتائج ({{ sub_map.get(e.id, 0) }})</a>
+          <form method="post" action="{{ url_for('exam_delete', exam_id=e.id) }}" onsubmit="return confirm('حذف الامتحان؟')"><button class="btn danger small">حذف</button></form>
+        {% else %}
+          <a class="btn primary" href="{{ url_for('exam_take', exam_id=e.id) }}">اجتياز الامتحان</a>
+          <a class="btn" href="{{ url_for('exam_result', exam_id=e.id) }}">نتيجتي</a>
+        {% endif %}
+      </div>
+    </article>
+  {% else %}<div class="card"><p class="muted">لا توجد امتحانات حاليا.</p></div>{% endfor %}
+</div>
+{% endblock %}

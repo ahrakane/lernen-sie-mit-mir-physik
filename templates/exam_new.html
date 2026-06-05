@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block page_heading %}إنشاء امتحان{% endblock %}
+{% block content %}
+<form class="card form-card" method="post">
+  <h1>إنشاء امتحان عن بعد</h1>
+  <div class="form-grid">
+    <label>العنوان<input name="title" required></label>
+    <label>مدة الامتحان بالدقائق<input name="duration_minutes" type="number" min="1" value="30"></label>
+    <label>بداية<input name="starts_at" type="datetime-local"></label>
+    <label>نهاية<input name="ends_at" type="datetime-local"></label>
+    <label>المستوى<select name="level_id"><option value="">كل المستويات</option>{% for l in levels %}<option value="{{ l.id }}">{{ l.name }}</option>{% endfor %}</select></label>
+    <label>الفوج<select name="group_id"><option value="">كل الأفواج</option>{% for g in groups %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}</select></label>
+  </div>
+  <label>وصف الامتحان<textarea name="description" rows="3"></textarea></label>
+  <label><input type="checkbox" name="is_published" checked> نشر مباشرة</label>
+  <label>الأسئلة <small>استعمل الصيغة الظاهرة؛ افصل بين الأسئلة ب ---</small><textarea name="questions_raw" rows="16" required>{{ sample }}</textarea></label>
+  <button class="btn primary" type="submit">إنشاء الامتحان</button>
+</form>
+{% endblock %}

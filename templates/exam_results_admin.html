@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block page_heading %}نتائج الامتحان{% endblock %}
+{% block content %}
+<div class="card table-card">
+  <h1>{{ exam.title }}</h1>
+  <div class="table-wrap">
+    <table><thead><tr><th>الطالب</th><th>النقطة</th><th>الحالة</th><th>وقت الإرسال</th></tr></thead><tbody>
+      {% for r in rows %}
+        <tr><td><b>{{ r.full_name }}</b><br><small>{{ r.email }}</small></td><td>{{ r.score }} / {{ r.total_points }}</td><td>{{ 'مصَحح' if r.graded else 'يحتاج مراجعة' }}</td><td>{{ r.submitted_at|dt }}</td></tr>
+      {% else %}<tr><td colspan="4">لا توجد إجابات بعد.</td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+</div>
+{% endblock %}

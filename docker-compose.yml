@@ -1,0 +1,14 @@
+services:
+  lernen-physik:
+    build: .
+    container_name: lernen-physik-school
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SECRET_KEY: "change-this-to-a-long-random-production-secret"
+      PLATFORM_ADMIN_EMAIL: "admin@lernen.local"
+      PLATFORM_ADMIN_PASSWORD: "ChangeMe123!"
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads

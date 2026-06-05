@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block page_heading %}حسابك قيد المراجعة{% endblock %}
+{% block content %}
+<div class="card center-card">
+  <div class="status-icon">⏳</div>
+  <h1>حسابك لم تتم الموافقة عليه بعد</h1>
+  <p>مرحبا {{ user.full_name }}. تم تسجيل طلبك، وينبغي أن يوافق الأستاذ على حسابك ويضعك داخل فوج مناسب.</p>
+  <p class="muted">يمكنك التواصل مع الأستاذ عبر معلومات التواصل في الصفحة الرئيسية.</p>
+  <a class="btn" href="{{ url_for('index') }}">الرجوع للرئيسية</a>
+</div>
+{% endblock %}

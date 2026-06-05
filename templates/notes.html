@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block page_heading %}مذكرتي الدراسية{% endblock %}
+{% block content %}
+<form class="card form-card" method="post">
+  <h1>إضافة ملاحظة</h1>
+  <div class="form-grid">
+    <label>العنوان<input name="title" placeholder="ماذا درست اليوم؟"></label>
+    <label>وسوم<input name="tags" placeholder="فيزياء، مراجعة، واجب"></label>
+  </div>
+  <label>الملاحظة <small>الصق من ChatGPT مباشرة: عناوين، قوائم، جداول، كود، LaTeX</small><textarea name="body" rows="8" data-paste-zone></textarea></label>
+  <button class="btn primary" type="submit">حفظ الملاحظة</button>
+</form>
+<div class="grid cards-2">
+  {% for n in rows %}
+    <article class="card">
+      <div class="card-head"><span class="badge">{{ n.tags or 'ملاحظة' }}</span><small>{{ n.created_at|dt }}</small></div>
+      <h2>{{ n.title }}</h2>
+      <div class="rich">{{ n.body|richtext }}</div>
+      <form method="post" action="{{ url_for('delete_note', item_id=n.id) }}" onsubmit="return confirm('حذف الملاحظة؟')"><button class="btn danger small">حذف</button></form>
+    </article>
+  {% else %}<div class="card"><p class="muted">لا توجد ملاحظات بعد.</p></div>{% endfor %}
+</div>
+{% endblock %}

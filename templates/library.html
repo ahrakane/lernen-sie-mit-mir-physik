@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block page_heading %}مكتبة الدروس والملفات{% endblock %}
+{% block content %}
+{% if is_admin(current_user) %}
+<form class="card form-card" method="post" enctype="multipart/form-data">
+  <h1>إضافة مادة تعليمية</h1>
+  <p class="muted">يمكنك رفع PDF، كتاب، صورة، صوت، فيديو، ملف درس، أو وضع رابط YouTube/Meet/Zoom/موقع.</p>
+  <div class="form-grid">
+    <label>العنوان<input name="title" placeholder="عنوان الدرس أو الملف"></label>
+    <label>نوع يدوي<select name="kind"><option value="file">ملف</option><option value="link">رابط</option><option value="youtube">YouTube</option><option value="audio">صوت</option><option value="video">فيديو</option><option value="pdf">PDF</option></select></label>
+    <label>رابط<input name="url" placeholder="https://..."></label>
+    <label>ملف<input name="file" type="file"></label>
+    <label>المستوى<select name="level_id"><option value="">كل المستويات</option>{% for l in levels %}<option value="{{ l.id }}">{{ l.name }}</option>{% endfor %}</select></label>
+    <label>الفوج<select name="group_id"><option value="">كل الأفواج</option>{% for g in groups %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}</select></label>
+    <label>وسوم<input name="tags" placeholder="ميكانيك، كهرباء، تمارين"></label>
+  </div>
+  <label>وصف المادة <small>يدعم Markdown وLaTeX</small><textarea name="description" rows="4"></textarea></label>
+  <button class="btn primary" type="submit">إضافة للمكتبة</button>
+</form>
+{% endif %}
+
+<div class="grid cards-2">
+  {% for m in rows %}
+    <article class="card material-card">
+      <div class="card-head"><span class="badge">{{ m.kind }}</span><small>{{ m.created_at|dt }}</small></div>
+      <h2>{{ m.title }}</h2>
+      <div class="rich compact">{{ m.description|richtext }}</div>
+      {% if m.kind == 'youtube' and m.url and youtube_id(m.url) %}
+        <div class="video-frame"><iframe src="https://www.youtube.com/embed/{{ youtube_id(m.url) }}" title="YouTube" allowfullscreen></iframe></div>
+      {% elif m.kind == 'image' and m.file_path %}
+        <img class="media-preview" src="/{{ m.file_path }}" alt="{{ m.title }}">
+      {% elif m.kind == 'audio' and m.file_path %}
+        <audio controls src="/{{ m.file_path }}"></audio>
+      {% elif m.kind == 'video' and m.file_path %}
+        <video controls src="/{{ m.file_path }}"></video>
+      {% endif %}
+      <div class="button-row">
+        {% if m.file_path %}<a class="btn primary" href="/{{ m.file_path }}" target="_blank" rel="noopener">فتح الملف</a>{% endif %}
+        {% if m.url %}<a class="btn primary" href="{{ m.url }}" target="_blank" rel="noopener">فتح الرابط</a>{% endif %}
+        {% if m.file_path or m.kind in ['youtube','link','pdf'] %}<a class="btn" href="{{ url_for('reader', item_id=m.id) }}">وضع القراءة</a>{% endif %}
+      </div>
+      {% if m.tags %}<small class="tags">{{ m.tags }}</small>{% endif %}
+      {% if is_admin(current_user) %}
+        <form method="post" action="{{ url_for('delete_material', item_id=m.id) }}" onsubmit="return confirm('حذف المادة؟')"><button class="btn danger small">حذف</button></form>
+      {% endif %}
+    </article>
+  {% else %}<div class="card"><p class="muted">المكتبة فارغة حاليا.</p></div>{% endfor %}
+</div>
+{% endblock %}

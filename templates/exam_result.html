@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block page_heading %}نتيجتي{% endblock %}
+{% block content %}
+<div class="card center-card">
+  <h1>{{ exam.title }}</h1>
+  {% if row %}
+    <div class="score-circle">{{ row.score }} / {{ row.total_points }}</div>
+    <p>{{ 'مصَحح كليا' if row.graded else 'جزء من الإجابة يحتاج مراجعة الأستاذ' }}</p>
+    <small>أرسلت في: {{ row.submitted_at|dt }}</small>
+  {% else %}
+    <p class="muted">لم ترسل إجابة بعد.</p>
+    <a class="btn primary" href="{{ url_for('exam_take', exam_id=exam.id) }}">اجتياز الامتحان</a>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block page_heading %}الطلاب والموافقات{% endblock %}
+{% block content %}
+<div class="toolbar card soft">
+  <h1>إدارة المشتركين</h1>
+  <a class="btn" href="{{ url_for('export_students_csv') }}">تصدير الطلاب CSV</a>
+  <a class="btn" href="{{ url_for('backup_json') }}">نسخة احتياطية JSON</a>
+</div>
+<div class="card table-card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>الطالب</th><th>الحالة</th><th>الفوج</th><th>الإجراءات</th></tr></thead>
+      <tbody>
+      {% for u in users %}
+        <tr>
+          <td><b>{{ u.full_name }}</b><br><small>{{ u.email }} · {{ u.phone }}<br>سجل: {{ u.created_at|dt }}</small></td>
+          <td><span class="status {{ u.status }}">{{ u.status }}</span><br><small>{{ u.role }}</small></td>
+          <td>
+            <form method="post" class="mini-form">
+              <input type="hidden" name="action" value="groups"><input type="hidden" name="user_id" value="{{ u.id }}">
+              <div class="checkbox-list">
+                {% for g in groups %}
+                  <label><input type="checkbox" name="group_ids" value="{{ g.id }}" {% if u.id in member_map and g.id in member_map[u.id] %}checked{% endif %}> {{ g.name }} <small>{{ g.level_name }}</small></label>
+                {% endfor %}
+              </div>
+              <button class="btn small" type="submit">حفظ الأفواج</button>
+            </form>
+          </td>
+          <td class="actions-cell">
+            <form method="post"><input type="hidden" name="user_id" value="{{ u.id }}"><input type="hidden" name="action" value="approve"><button class="btn success small">قبول</button></form>
+            <form method="post"><input type="hidden" name="user_id" value="{{ u.id }}"><input type="hidden" name="action" value="pending"><button class="btn small">انتظار</button></form>
+            <form method="post"><input type="hidden" name="user_id" value="{{ u.id }}"><input type="hidden" name="action" value="suspend"><button class="btn warning small">توقيف</button></form>
+            {% if u.role == 'admin' %}
+              <form method="post"><input type="hidden" name="user_id" value="{{ u.id }}"><input type="hidden" name="action" value="make_student"><button class="btn small">جعله طالبا</button></form>
+            {% else %}
+              <form method="post"><input type="hidden" name="user_id" value="{{ u.id }}"><input type="hidden" name="action" value="make_admin"><button class="btn small">جعله مديرا</button></form>
+            {% endif %}
+            <form method="post" onsubmit="return confirm('حذف نهائي؟')"><input type="hidden" name="user_id" value="{{ u.id }}"><input type="hidden" name="action" value="delete"><button class="btn danger small">حذف</button></form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block page_heading %}وضع القراءة{% endblock %}
+{% block content %}
+<div class="reader-toolbar card soft">
+  <div><h1>{{ material.title }}</h1><p class="muted">حدد كلمة أو جملة ثم اضغط: حفظ في مصطلحاتي.</p></div>
+  <button class="btn primary" type="button" data-save-selection data-source="{{ material.title }}">حفظ التحديد كمصطلح</button>
+</div>
+<div class="reader-page card">
+  {% if can_text_render %}
+    <article class="rich book-text">{{ content|richtext }}</article>
+  {% elif material.kind == 'pdf' and material.file_path %}
+    <iframe class="pdf-frame" src="/{{ material.file_path }}"></iframe>
+  {% elif material.kind == 'youtube' and material.url and youtube_id(material.url) %}
+    <div class="video-frame large"><iframe src="https://www.youtube.com/embed/{{ youtube_id(material.url) }}" allowfullscreen></iframe></div>
+  {% elif material.kind == 'image' and material.file_path %}
+    <img class="media-preview large-img" src="/{{ material.file_path }}" alt="{{ material.title }}">
+  {% elif material.file_path %}
+    <p>هذا الملف لا يمكن عرضه داخل القارئ، لكن يمكنك فتحه في تبويب جديد.</p>
+    <a class="btn primary" href="/{{ material.file_path }}" target="_blank" rel="noopener">فتح الملف</a>
+  {% elif material.url %}
+    <p>رابط خارجي:</p><a class="btn primary" href="{{ material.url }}" target="_blank" rel="noopener">فتح الرابط</a>
+  {% endif %}
+</div>
+{% endblock %}

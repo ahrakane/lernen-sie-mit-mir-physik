@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block page_heading %}اجتياز امتحان{% endblock %}
+{% block content %}
+<form class="card exam-taking" method="post" data-exam-duration="{{ exam.duration_minutes }}">
+  <input type="hidden" name="started_at" value="{{ started_at }}">
+  <div class="exam-top sticky-card">
+    <div><h1>{{ exam.title }}</h1><p class="muted">المدة: {{ exam.duration_minutes }} دقيقة</p></div>
+    <div class="timer" id="examTimer">--:--</div>
+  </div>
+  <div class="rich">{{ exam.description|richtext }}</div>
+  {% for q in questions %}
+    {% set opts = q.options_json|safe %}
+    <section class="question-card">
+      <h2>السؤال {{ loop.index }} <small>{{ q.points }} نقطة</small></h2>
+      <div class="rich">{{ q.prompt|richtext }}</div>
+      {% if q.qtype == 'mcq' %}
+        <div class="options" data-options-json='{{ q.options_json|e }}' data-question="{{ q.id }}"></div>
+      {% endif %}
+      {% if q.qtype == 'text' %}
+        <textarea name="q_{{ q.id }}" rows="6" placeholder="اكتب إجابتك هنا"></textarea>
+      {% endif %}
+    </section>
+  {% endfor %}
+  <button class="btn primary big" type="submit">إرسال الامتحان</button>
+</form>
+{% endblock %}

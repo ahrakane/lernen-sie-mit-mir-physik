@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}{{ settings.platform_name }} - مدرسة فيزياء افتراضية{% endblock %}
+{% block page_heading %}مرحبا بك في {{ settings.platform_name }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <span class="badge">{{ settings.hero_badge }}</span>
+    <h1>{{ settings.platform_name }}</h1>
+    <p class="lead">{{ settings.platform_subtitle }}</p>
+    <div class="teacher-card">
+      <div class="avatar">د</div>
+      <div>
+        <h2>{{ settings.teacher_name }}</h2>
+        <p class="muted">{{ settings.teacher_title }}</p>
+        <div class="rich">{{ settings.teacher_intro|richtext }}</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      {% if current_user %}
+        <a class="btn primary big" href="{{ url_for('dashboard') }}">الدخول إلى لوحة التحكم</a>
+      {% else %}
+        <a class="btn primary big" href="{{ url_for('register') }}">سجل كطالب</a>
+        <a class="btn big" href="{{ url_for('login') }}">دخول المشتركين</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="hero-panel glass">
+    <h3>{{ settings.news_title }}</h3>
+    <div class="rich">{{ settings.news_body|richtext }}</div>
+    <div class="mini-stats">
+      <span>دروس مباشرة</span><span>مكتبة</span><span>امتحانات</span><span>سبورة</span>
+    </div>
+  </div>
+</section>
+
+<section class="grid cards-3">
+  <div class="card feature"><b>🔐 دخول بالموافقة</b><p>لا يدخل الطالب إلى الدروس إلا بعد إنشاء حساب وموافقتك أنت عليه.</p></div>
+  <div class="card feature"><b>🎥 Zoom / Meet</b><p>أضف روابط الحصص، مواعيدها، والمجموعة المستهدفة من لوحة الإدارة.</p></div>
+  <div class="card feature"><b>📚 مدرسة كاملة</b><p>مكتبة دروس، ملفات، فيديوهات، سبورة، امتحانات، إعلانات، وملاحظات شخصية.</p></div>
+</section>
+
+<section class="two-col">
+  <div class="card">
+    <h2>آخر الإعلانات</h2>
+    {% if announcements %}
+      <div class="list">
+      {% for a in announcements %}
+        <article class="list-item">
+          <strong>{{ a.title }}</strong>
+          <small>{{ a.created_at|dt }}</small>
+          <div class="rich compact">{{ a.body|richtext }}</div>
+        </article>
+      {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">لا توجد إعلانات بعد.</p>
+    {% endif %}
+  </div>
+  <div class="card contact-card">
+    <h2>تواصل معي</h2>
+    <div class="contact-grid">
+      {% if settings.phone %}<a href="tel:{{ settings.phone }}">هاتف: {{ settings.phone }}</a>{% endif %}
+      {% if settings.whatsapp %}<a target="_blank" rel="noopener" href="{{ settings.whatsapp }}">WhatsApp</a>{% endif %}
+      {% if settings.email %}<a href="mailto:{{ settings.email }}">{{ settings.email }}</a>{% endif %}
+      {% if settings.facebook %}<a target="_blank" rel="noopener" href="{{ settings.facebook }}">Facebook</a>{% endif %}
+      {% if settings.youtube %}<a target="_blank" rel="noopener" href="{{ settings.youtube }}">YouTube</a>{% endif %}
+      {% if settings.instagram %}<a target="_blank" rel="noopener" href="{{ settings.instagram }}">Instagram</a>{% endif %}
+      {% if settings.tiktok %}<a target="_blank" rel="noopener" href="{{ settings.tiktok }}">TikTok</a>{% endif %}
+      {% if settings.telegram %}<a target="_blank" rel="noopener" href="{{ settings.telegram }}">Telegram</a>{% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

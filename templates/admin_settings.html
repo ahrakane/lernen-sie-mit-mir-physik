@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block page_heading %}بيانات المنصة والتواصل{% endblock %}
+{% block content %}
+<form class="card form-card" method="post">
+  <h1>إعدادات المنصة</h1>
+  <p class="muted">من هنا تغيّر الاسم، المقدمة، أرقام الهاتف، البريد، والروابط الاجتماعية التي تظهر للطلاب والزوار.</p>
+  <div class="form-grid">
+    <label>اسم المنصة<input name="platform_name" value="{{ settings.platform_name }}"></label>
+    <label>الشعار المختصر<input name="hero_badge" value="{{ settings.hero_badge }}"></label>
+    <label>اسم الأستاذ<input name="teacher_name" value="{{ settings.teacher_name }}"></label>
+    <label>الصفة العلمية<input name="teacher_title" value="{{ settings.teacher_title }}"></label>
+    <label>الهاتف<input name="phone" value="{{ settings.phone }}"></label>
+    <label>WhatsApp رابط أو رقم<input name="whatsapp" value="{{ settings.whatsapp }}"></label>
+    <label>البريد<input name="email" value="{{ settings.email }}"></label>
+    <label>Facebook<input name="facebook" value="{{ settings.facebook }}"></label>
+    <label>YouTube<input name="youtube" value="{{ settings.youtube }}"></label>
+    <label>Instagram<input name="instagram" value="{{ settings.instagram }}"></label>
+    <label>TikTok<input name="tiktok" value="{{ settings.tiktok }}"></label>
+    <label>Telegram<input name="telegram" value="{{ settings.telegram }}"></label>
+    <label>العنوان<input name="address" value="{{ settings.address }}"></label>
+    <label>اللون الأساسي<input name="primary_color" value="{{ settings.primary_color }}" type="color"></label>
+  </div>
+  <label>وصف المنصة المختصر<textarea name="platform_subtitle" rows="2">{{ settings.platform_subtitle }}</textarea></label>
+  <label>مقدمة عنك<textarea name="teacher_intro" rows="6">{{ settings.teacher_intro }}</textarea></label>
+  <label>عنوان الجديد<input name="news_title" value="{{ settings.news_title }}"></label>
+  <label>نص الجديد<textarea name="news_body" rows="5">{{ settings.news_body }}</textarea></label>
+  <button class="btn primary" type="submit">حفظ</button>
+</form>
+{% endblock %}

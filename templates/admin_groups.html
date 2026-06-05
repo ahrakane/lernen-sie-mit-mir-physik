@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block page_heading %}المستويات والأفواج{% endblock %}
+{% block content %}
+<section class="two-col">
+  <form class="card" method="post">
+    <input type="hidden" name="action" value="level">
+    <h2>إضافة مستوى دراسي</h2>
+    <label>اسم المستوى<input name="level_name" placeholder="مثلا: السنة الثالثة ثانوي"></label>
+    <label>وصف<textarea name="level_description" rows="3"></textarea></label>
+    <button class="btn primary" type="submit">إضافة مستوى</button>
+  </form>
+  <form class="card" method="post">
+    <input type="hidden" name="action" value="group">
+    <h2>إضافة فوج</h2>
+    <label>الفوج<input name="group_name" placeholder="مثلا: فوج السبت 18:00"></label>
+    <label>المستوى<select name="level_id"><option value="">بدون مستوى</option>{% for l in levels %}<option value="{{ l.id }}">{{ l.name }}</option>{% endfor %}</select></label>
+    <label>وصف<textarea name="group_description" rows="3"></textarea></label>
+    <button class="btn primary" type="submit">إضافة فوج</button>
+  </form>
+</section>
+
+<section class="two-col">
+  <div class="card">
+    <h2>المستويات</h2>
+    {% for l in levels %}
+      <div class="row-line"><span><b>{{ l.name }}</b><small>{{ l.description }}</small></span><form method="post"><input type="hidden" name="action" value="delete_level"><input type="hidden" name="level_id" value="{{ l.id }}"><button class="btn danger small">حذف</button></form></div>
+    {% else %}<p class="muted">لا توجد مستويات.</p>{% endfor %}
+  </div>
+  <div class="card">
+    <h2>الأفواج</h2>
+    {% for g in groups %}
+      <div class="row-line"><span><b>{{ g.name }}</b><small>{{ g.level_name or 'بدون مستوى' }} · {{ g.description }}</small></span><form method="post"><input type="hidden" name="action" value="delete_group"><input type="hidden" name="group_id" value="{{ g.id }}"><button class="btn danger small">حذف</button></form></div>
+    {% else %}<p class="muted">لا توجد أفواج.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}
